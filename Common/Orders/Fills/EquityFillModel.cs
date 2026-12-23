@@ -809,15 +809,15 @@ namespace QuantConnect.Orders.Fills
             if (subscribedTypes.Contains(typeof(QuoteBar)))
             {
                 var quoteBar = asset.Cache.GetData<QuoteBar>();
-                if (quoteBar != null && (baseData == null || quoteBar.EndTime > baseData.EndTime))
+                if (quoteBar?.Ask != null && (baseData == null || quoteBar.EndTime > baseData.EndTime))
                 {
                     if (quoteBar.EndTime >= cutOffTime)
                     {
-                        return quoteBar.Ask?.Close ?? quoteBar.Close;
+                        return quoteBar.Ask.Close;
                     }
 
                     baseData = quoteBar;
-                    bestEffortAskPrice = quoteBar.Ask?.Close ?? quoteBar.Close;
+                    bestEffortAskPrice = quoteBar.Ask.Close;
                     message = Messages.EquityFillModel.FilledWithQuoteBarData(asset, quoteBar);
                 }
             }
@@ -918,15 +918,15 @@ namespace QuantConnect.Orders.Fills
             if (subscribedTypes.Contains(typeof(QuoteBar)))
             {
                 var quoteBar = asset.Cache.GetData<QuoteBar>();
-                if (quoteBar != null && (baseData == null || quoteBar.EndTime > baseData.EndTime))
+                if (quoteBar?.Bid != null && (baseData == null || quoteBar.EndTime > baseData.EndTime))
                 {
                     if (quoteBar.EndTime >= cutOffTime)
                     {
-                        return quoteBar.Bid?.Close ?? quoteBar.Close;
+                        return quoteBar.Bid.Close;
                     }
 
                     baseData = quoteBar;
-                    bestEffortBidPrice = quoteBar.Bid?.Close ?? quoteBar.Close;
+                    bestEffortBidPrice = quoteBar.Bid.Close;
                     message = Messages.EquityFillModel.FilledWithQuoteBarData(asset, quoteBar);
                 }
             }
